@@ -1,0 +1,340 @@
+<!doctype html><meta charset="utf-8"><style>body{font-family:'Segoe UI',Calibri,sans-serif;font-size:14px;line-height:1.55;max-width:62em;margin:2em auto;color:#111;background:#fff}table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:3px 8px}h2{margin-top:1.4em}sup{font-size:.75em}pre{background:#f4f4f4;padding:8px;overflow-x:auto;font-size:12px}</style><h1 align="center"><b>Credit report: GT (Goodyear Tire & Rubber Co)</b></h1>
+
+<p align="center"><i>From <code>TEMPLATE.md</code>. Updated 2026-11-30. USD mm. Status: partial (first pass; filings through the Q3'26 10-Q and 4 Nov 2026 release). Filings in <code>financial_statements/companies/gt/filings/</code>.</i></p>
+
+<p><strong>Verdict (first pass):</strong> a levered cyclical with deteriorating cash flow, a thin equity cushion, but a bond covenant package that is light and not (yet) being used to leak value. The CDS move (280bp at YE25 to 902bp) is driven by falling earnings, a \$1.2bn nine-month cash burn and a new "transformation" process, not by anything in the documents. Near-term maturity is \$818mm in March 2027, pre-funded by the June 2026 notes. CDS is XR14 (no restructuring trigger).</p>
+<h2>Market snapshot</h2>
+<p align="center"><img src="charts/GT_cds_equity_1y.png" width="720"></p>
+
+<ul>
+<li>5Y CDS 902bp on 19 Nov 2026 vs 495bp at 30 Sep and 280bp at YE25. Equity \$3.61 vs \$4.97 and \$8.76.<sup>1</sup></li>
+<li>Two legs: 16-20 Oct (553 to 645bp) and 9-19 Nov (680 to 902bp, 797 on 12 Nov alone +61bp). Cause of neither identified in the filings. The Q3 release day (4 Nov) was quiet: CDS -17bp, equity up.<sup>1,2</sup> The 21 Sep +47bp is the IMM roll, not news.</li>
+<li>CDS is about 296bp wider than the 1y equity regression implies (902 vs 606): credit is pricing worse than equity.<sup>1</sup></li>
+</ul>
+<p>Sources: 1) Markit CDS (Databricks) and equity prices via the cache of <code>claude_repos/timeseries_slideshow_tool</code>, through 19 Nov 2026; chart made by <code>credit_reports/make_chart.py</code> · 2) <a href="../financial_statements/companies/gt/filings/earnings/gt_2026-11-04_8-K_q32026nrearningsrelease_dr.htm">Q3'26 earnings release, 4 Nov 2026</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070193/q32026nrearningsrelease_dr.htm">SEC</a>)</p>
+<h2>CDS reference &amp; deliverables</h2>
+<ul>
+<li>CDS: GT, HY index. Markit <code>GT</code> (SNRFOR, USD, <strong>XR14</strong>, 500bp). RED <code>3BA7A5</code> / pair <code>3BA7A5AI5</code>. BBG <code>GT CDS USD SR 5Y D14 Corp</code>.<sup>1</sup></li>
+<li>Reference entity: The Goodyear Tire &amp; Rubber Company (Ohio), the public parent itself. CIK 0000042582, NASDAQ: GT. No ultimate parent.<sup>1,2</sup></li>
+<li>Deliverable: all of the parent's senior unsecured notes (below), plus any qualifying loan claims. Mappings bond proxy: 5.25% 2031 (ISIN US382550BR12, \$600mm).<sup>1,3</sup></li>
+<li>Guaranteed notes: 4.875% Mar 2027 \$700mm, 5% 2029 \$850mm, 6.625% 2030 \$500mm, 5.25% Apr 2031 \$550mm, 5.25% Jul 2031 \$600mm, 8.875% 2032 \$1,050mm, 5.625% 2033 \$450mm.<sup>3</sup></li>
+<li>Issued by GT but not guaranteed (older / Cooper legacy): 7.625% Mar 2027 \$118mm, 7% Mar 2028 \$150mm. Same ranking as the guaranteed notes.<sup>4</sup></li>
+<li>Issued by GEBV, guaranteed by GT and the US/Canadian guarantors: 2.75% EUR notes Aug 2028 (EUR 400mm, \$455mm). Deliverable only through GT's guarantee (inferred; check the CDS terms on affiliate guarantees).<sup>4</sup></li>
+<li>Not deliverable (other entities' debt, no GT guarantee found): European RCF and AR securitization at GEBV, Chinese and other foreign bank debt. Inferred.</li>
+<li>XR14: restructuring is NOT a credit event, so an out-of-court amend-and-extend would not trigger the CDS.</li>
+</ul>
+<p>Sources: 1) <a href="../../cds_mappings/cds_mappings_final.csv">CDS mappings file</a> · 2) <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, cover</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>) · 3) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, Item 2, Outstanding Notes / Supplemental Guarantor Information</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>) · 4) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, Note 8</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>)</p>
+<h2>Corporate structure</h2>
+<p>Shape: one public parent that is both the issuer and the main US operating company, with US/Canadian guarantor subsidiaries below it and a separate, self-financed European group (GEBV) beside them. Exhibit 21 is a flat list, so the ownership chain between entities is not in the filings (open).<sup>1</sup></p>
+<pre><code>The Goodyear Tire &amp; Rubber Company (GT, Ohio, NASDAQ)        &lt;- CDS reference entity, issues the notes,
+ |                                                              borrows under the US first-lien RCF
+ |-- US / Canadian guarantor subsidiaries (16 at FY24)       &lt;- guarantee the notes and the US RCF
+ |     15 US (incl. Cooper Tire &amp; Rubber Co LLC and its holdcos, Goodyear Export,
+ |     Wingfoot Brands, Goodyear International) + Goodyear Canada Inc.
+ |
+ |-- Goodyear Europe B.V. (GEBV, Netherlands)                &lt;- Europe holding / finance entity
+ |     |  with Goodyear Germany GmbH and Goodyear Operations S.A. (Luxembourg)
+ |     |  borrow under the EUR 800mm European RCF; GEBV issued the 2.75% EUR notes
+ |     |  (guaranteed by GT and the US/Canada guarantors); its subsidiaries sell receivables
+ |     |  into the EUR 300mm securitization
+ |     +-- operating subsidiaries in Germany, France, UK, Luxembourg, Poland (Debica), Italy, Spain ...
+ |
+ +-- Rest of world (Asia Pacific, Latin America, Africa, Middle East): about 100 more subsidiaries,
+       with China, South Africa, Serbia and Argentina subject to cash-transfer restrictions
+</code></pre>
+<ul>
+<li><strong>GEBV = Goodyear Europe B.V.</strong> (the report's shorthand, not the company's). Its debt sits outside the US guarantor group, so it is structurally ahead of the parent's notes on European assets.<sup>2</sup></li>
+<li><strong>Guarantors:</strong> 16 entities as of FY24 (15 US plus Goodyear Canada), "generally holding or operating companies". Foreign subsidiaries do not guarantee the notes. The FY25 list was not downloaded (open).<sup>3</sup></li>
+<li><strong>Size:</strong> Exhibit 21 lists about 20 US and over 100 foreign subsidiaries. Twelve are not wholly owned, for example Goodyear India 74%, Goodyear Malaysia 51%, Goodyear Thailand 66.9%, Goodyear Indonesia 85%, Debica (Poland) 87.25%; minority equity is \$160mm.<sup>1,4</sup></li>
+<li><strong>Cooper Tire</strong> (bought 2021) sits under US guarantor holdcos; its 7.625% 2027 notes are GT-issued and not guaranteed.<sup>3,5</sup></li>
+<li><strong>Disposals:</strong> the off-the-road tire business went to Yokohama Rubber (a peer) in February 2025, with Dunlop and polymer chemicals following in 2025. Entities in the FY24 list marked as sold: Goodyear Earthmover (Australia) and Nippon Giant Tire.<sup>1,5</sup></li>
+<li><strong>Not consolidated:</strong> C.A. Goodyear de Venezuela and Wingfoot Corporation are majority-owned but outside the consolidation.<sup>1</sup></li>
+</ul>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/annual/gt_2024-12-31_10-K_gt-ex21_1.htm">10-K FY2024, Exhibit 21</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000095017025020763/gt-ex21_1.htm">SEC</a>) · 2) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, Note 8</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>), European revolving credit facility · 3) <a href="../financial_statements/companies/gt/filings/annual/gt_2024-12-31_10-K_gt-ex22_1.htm">10-K FY2024, Exhibit 22</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000095017025020763/gt-ex22_1.htm">SEC</a>) · 4) 10-Q Q3'26, balance sheet (minority equity) · 5) <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, Item 1 and Note 16</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>). The diagram is my summary of these; the placement of GEBV and the operating subsidiaries below it is inferred.</p>
+<h2>1. Character &amp; Control</h2>
+<ol>
+<li><strong>Control</strong> (done): plain. Widely held, one class, one vote per share, no controller.<sup>1</sup>
+   - BlackRock 11.5%, Vanguard 10.2%, Wellington 8.8%, Dimensional 5.8%. Index and asset managers, no activist or strategic holder listed. Insider ownership is small (not totalled).<sup>1</sup>
+   - Independent chair (Koellner), 12 of 14 directors independent, annual elections, no poison pill.<sup>1</sup>
+   - Chain: GT (parent, issuer) &gt; US/Canadian guarantor subsidiaries and foreign operating subsidiaries (GEBV in Europe). Ex. 21 is a long list (Cooper Tire entities among them); wholly-owned status not checked.<sup>2</sup></li>
+<li><strong>Financial policy</strong> (done): not aggressive.
+   - No dividend and no buyback programme, none planned.<sup>3</sup> No leverage target found in the 10-K or proxy (open: earnings call).
+   - Policy is de-levering by asset sales (\$2.2bn proceeds in 2025), but net debt has since risen again (see Capacity).<sup>4</sup></li>
+<li><strong>Strategic intent</strong> (done): RESTRUCTURE / SHRINK, with a possible larger change coming.
+   - "Goodyear Forward" (portfolio sales, \$1.5bn run-rate cost saves) was declared complete in 2025. OTR, the Dunlop brand and polymer chemicals were sold.<sup>4</sup> 2026: closing Fayetteville (1,750 jobs, \$535-565mm charges), two chemical plants, EMEA restructuring.<sup>3</sup>
+   - New on 4 Nov: a dedicated transformation office to pursue "broader operational and strategic opportunities", and an interim CFO.<sup>5</sup> Read: possible further disposals or a separation. Watch for any move of value away from the guarantor group (see Covenants 1).
+   - Legacy: the sold OTR and chemicals businesses still trade with GT under supply and offtake agreements, so the sales did not fully separate them.<sup>4</sup></li>
+<li><strong>Track record</strong> (partial): mixed.
+   - Cooper Tire acquisition (2021) added debt and the 7.625% 2027 notes. Debt was then cut through 2025 disposals.<sup>4</sup>
+   - No uptier or drop-down in the documents read. IRS dispute over a 2021 intercompany IP sale was settled with the IRS on 29 Jul 2026, with no material cash effect.<sup>3</sup>
+   - Guidance credibility: Q4'25 segment income "well ahead of expectations", then 9M26 segment income fell 52%.<sup>6</sup> Open: formal FY26 guidance (not in the filings).</li>
+</ol>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/annual/gt_2026-04-13_DEF%2014A_a2026goodyearproxystatement.htm">2026 proxy, beneficial ownership and Board</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026015463/a2026goodyearproxystatement.htm">SEC</a>) · 2) <a href="../financial_statements/companies/gt/filings/annual/gt_2024-12-31_10-K_gt-ex21_1.htm">10-K FY2024, Exhibit 21</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000095017025020763/gt-ex21_1.htm">SEC</a>) · 3) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, MD&amp;A and Notes 3, 12</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>) · 4) <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, Item 1</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>) · 5) <a href="../financial_statements/companies/gt/filings/earnings/gt_2026-11-04_8-K_q32026nrearningsrelease_dr.htm">Q3'26 earnings release</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070193/q32026nrearningsrelease_dr.htm">SEC</a>) · 6) <a href="../financial_statements/companies/gt/filings/earnings/gt_2026-02-09_8-K_d32741dex991.htm">Q4'25 earnings release</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000119312526042892/d32741dex991.htm">SEC</a>); 10-Q Q3'26, MD&amp;A</p>
+<h2>2. Capacity</h2>
+<ol>
+<li><strong>Leverage</strong> (done): rose from about 2.6x to about 3.9x net in nine months; the company reports no EBITDA, so this is my own proxy.
+   - Proxy EBITDA = segment operating income + reported D&amp;A (flatters: D&amp;A includes accelerated depreciation, and rationalization cash costs are outside segment income).<sup>1</sup></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>FY23</th>
+<th>FY24</th>
+<th>FY25</th>
+<th>LTM Q3'26</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Segment operating income</td>
+<td>943</td>
+<td>1,302</td>
+<td>1,057</td>
+<td>721</td>
+</tr>
+<tr>
+<td>Proxy EBITDA</td>
+<td>n/a</td>
+<td>2,351</td>
+<td>2,102</td>
+<td>1,684</td>
+</tr>
+<tr>
+<td>Total debt incl. leases and overdrafts</td>
+<td>n/a</td>
+<td>7,782</td>
+<td>6,198</td>
+<td>7,369</td>
+</tr>
+<tr>
+<td>Cash</td>
+<td>902</td>
+<td>810</td>
+<td>801</td>
+<td>812</td>
+</tr>
+<tr>
+<td>Net debt / proxy EBITDA</td>
+<td>n/a</td>
+<td>3.0x</td>
+<td>2.6x</td>
+<td>3.9x</td>
+</tr>
+<tr>
+<td>Interest expense</td>
+<td>532</td>
+<td>522</td>
+<td>445</td>
+<td>about 415</td>
+</tr>
+<tr>
+<td>Proxy EBITDA / interest</td>
+<td>n/a</td>
+<td>4.5x</td>
+<td>4.7x</td>
+<td>4.1x</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Not the same as the EV / EBITDA of 5.3x in Competition: that is Bloomberg's EV (\$8.7bn, includes equity and probably leases and minorities) over Bloomberg's EBITDA (\$1.64bn). Net leverage here uses net debt only (\$6,557mm) over my proxy EBITDA (\$1,684mm).</li>
+</ul>
+<ol start="2">
+<li><strong>Cash flow</strong> (done): FCF is negative in most years and 2026 is worse than 2025 before the Q4 seasonal inflow.<sup>1</sup>
+   - FCF (CFO less capex): FY23 -18, FY24 -490, FY25 -30. 9M26 -1,245 (9M25 -1,365). FY25 Q4 inflow was about +1,335, helped by \$376mm of deferred divestiture cash. No such help in Q4'26.<sup>1,2</sup>
+   - 9M26: working capital absorbed \$871mm, capex \$481mm (down \$168mm), rationalization cash \$161mm. Net loss \$691mm.<sup>2</sup>
+   - Q4'26 guide: volumes down slightly, raw materials -\$170mm YoY, unabsorbed overhead -\$45mm, inflation -\$110mm, vs Goodyear Forward savings +\$110mm. Net negative.<sup>2</sup></li>
+<li><strong>Liquidity and the maturity wall</strong> (done): ample on paper, with one date to watch.
+   - Cash \$812mm plus \$3,639mm undrawn, but the first-lien RCF borrowing base is \$270mm below its \$2.75bn size and availability of \$2,422mm is borrowing-base limited. EUR RCF undrawn only \$290mm (drawn \$619mm, up from nil).<sup>2</sup>
+   - Maturities: \$818mm of 2027 notes due 15 Mar 2027 (about 3.5 months out), \$1,035mm in 2027 in total, \$802mm 2028, \$864mm 2029. The \$1,050mm 8.875% 2032 notes (June 2026) were issued to repay the 2027s and temporarily sit in the revolvers.<sup>2,3</sup> Funding gap risk if the revolvers are not repaid and re-drawn in time. Inferred.
+   - Off-balance sheet: \$844mm of receivables factored, \$589mm of supplier finance in payables. Both can shrink in stress.<sup>2</sup></li>
+</ol>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, financial statements and Note 16</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>); proxy EBITDA is my own calculation · 2) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, MD&amp;A, cash flow, Note 8</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>) · 3) 10-K FY2025, maturities table (Note 16) and Outstanding Notes</p>
+<h2>3. Capital</h2>
+<ol>
+<li><strong>Book equity</strong> (done): Goodyear shareholders' equity \$2,634mm (\$3,233mm at YE25), against \$7,369mm of debt. Tangible equity about \$1,950mm after \$44mm goodwill and \$640mm intangibles.<sup>1</sup></li>
+<li><strong>Market cushion</strong> (done): market cap about \$1.0bn (288mm shares at \$3.61, 19 Nov). EV about \$7.8bn, so net debt is about 85% of EV. Thin: a further 15-20% fall in EV impairs the unsecured notes. Inferred.<sup>1,2</sup></li>
+<li><strong>Junior capital</strong> (done): none beneath the notes except common equity. No preferred or subordinated debt. Net retained earnings fell \$691mm in 9M26.<sup>1</sup></li>
+</ol>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, balance sheet</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>) · 2) Market data per Market snapshot; EV is my own calculation</p>
+<h2>4. Collateral</h2>
+<ol>
+<li><strong>What secures what</strong> (done): the notes are unsecured. The banks are secured.<sup>1</sup>
+   - US first-lien RCF (\$2.75bn, due May 2030): first lien on US and Canadian receivables and inventory, certain US plants, equity of US subsidiaries and 65% of most direct foreign subsidiaries, and substantially all other assets.<sup>1,2</sup> The unsecured notes are "effectively subordinated" to it.
+   - European RCF (EUR 800mm, due Jan 2028): secured at GEBV and its guarantors (German assets for the German tranche), with unsecured guarantees from the parent and US/Canadian guarantors.<sup>1</sup></li>
+<li><strong>Structural position</strong> (done): the guarantors are the US and Canadian subsidiaries only. Non-guarantors (Europe, Asia, Latin America) carry their own debt first: EUR RCF \$619mm, AR securitization \$228mm, Chinese facilities \$156mm, other foreign \$316mm, EUR notes \$455mm.<sup>3</sup>
+   - Guarantor group: 9M26 sales \$6,433mm of \$12,671mm (51%); FY25 57%. Guarantors are owed \$1,537mm by non-guarantors, so the guarantor claim on foreign value is largely intercompany.<sup>3</sup></li>
+<li><strong>Asset value</strong> (partial): PP&amp;E \$7.5bn book, inventory \$3.7bn, receivables \$3.1bn. Closure charges show plants realise little: Fayetteville non-cash charges \$290-310mm. Disposal prices: \$2.2bn gross for OTR, Dunlop and chemicals in 2025.<sup>3,4</sup> No appraisal found.</li>
+<li><strong>CDS deliverability</strong> (done): the reference entity is the issuer of the notes, so all the parent's notes deliver. Cheapest-to-deliver will be the shortest or lowest-priced unsecured note once the 2027s mature. Nothing to deliver from a parent or sister company.</li>
+</ol>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, Note 16</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>) · 2) <a href="../financial_statements/companies/gt/filings/gt_2025-08-08_10-Q_EX-10.1_livecopygt-20250630xexx101.htm">First lien credit agreement, 19 May 2025 (A&amp;R), Section 5.08 and Collateral definition</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828025039165/livecopygt-20250630xexx101.htm">SEC</a>) · 3) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, Note 3, Note 8, Supplemental Guarantor Information</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>) · 4) 10-K FY2025, Item 1</p>
+<h2>5. Covenants</h2>
+<ol>
+<li><strong>LEAKAGE</strong> (done): the bond indentures have almost no restricted-payment or debt limits. The bank agreement does, and that is the binding constraint.<sup>1,2</sup>
+   - Notes (8.875% 2032 indenture): only liens, sale-leaseback and merger covenants plus future guarantors. No restricted payments, no debt incurrence test, no asset-sale covenant, no unrestricted subsidiary concept.<sup>1</sup> So the notes themselves would not stop a dividend, a drop-down or an asset sale.
+   - US RCF: restricted payments need no default, a 2.0x EBITDA / interest incurrence test, and capacity in a builder basket (50% of consolidated net income from the Reference Date, plus equity proceeds), with an extra general basket of \$800mm.<sup>2</sup> Net losses currently shrink the builder (100% of deficits deducted), so dividends are effectively blocked. Open: compute the basket.
+   - Unrestricted subsidiaries: the Board may designate any subsidiary unrestricted if the investment fits within restricted-payment capacity (or the subsidiary has assets of \$1,000 or less).<sup>2</sup> Drop-down risk is real in the new transformation process. Open: check whether the notes guarantee release terms follow the RCF.
+   - 2025 and 2026 disposals (OTR, Dunlop, chemicals) were arm's-length sales for cash, not leakage.<sup>3</sup></li>
+<li><strong>Debt and lien limits</strong> (done): RCF allows U.S. bank debt up to the greater of \$3.5bn or a borrowing-base formula (60% of inventory, 80% of receivables), up to \$3.0bn of it first-lien, plus EUR 800mm European bank debt, plus ratio debt at 2.0x.<sup>2</sup> Indenture liens: secured debt over principal property is free up to \$3.5bn of U.S. bank debt, then limited to 12.5% of consolidated net tangible assets (sale-leaseback).<sup>1</sup> About \$1.5-2bn of secured room under the notes. Inferred.</li>
+<li><strong>Triggers</strong> (done):
+   - Change of control put at 101%, but only on a change of control PLUS a ratings downgrade (double trigger).<sup>1</sup>
+   - Notes: cross-acceleration (not cross-default) at \$150mm; \$150mm unpaid judgment. RCF: cross-default at \$100mm of Material Indebtedness.<sup>1,2</sup>
+   - Springing maintenance: US RCF needs EBITDA / interest at least 2.0x only if available cash plus availability falls below \$275mm (now \$2,476mm). EUR RCF and the securitization require GEBV net debt / EBITDA of at most 3.0x every quarter; compliant, level not disclosed. Open: GEBV headroom is the nearest tripwire.<sup>3</sup></li>
+<li><strong>Who is bound</strong> (done): notes bind the parent and the US/Canadian guarantors; RCF covenants bind the parent and restricted subsidiaries; GEBV has its own leverage covenant.<sup>1,2,3</sup></li>
+</ol>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/gt_2026-06-04_8-K_EX-4.2_d113133dex42.htm">8.875% 2032 notes, Thirteenth Supplemental Indenture, 4 Jun 2026, Sections 4.03-4.07, 6.01 and Permitted Liens</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000119312526256547/d113133dex42.htm">SEC</a>) · 2) <a href="../financial_statements/companies/gt/filings/gt_2025-08-08_10-Q_EX-10.1_livecopygt-20250630xexx101.htm">First lien credit agreement, 19 May 2025, Sections 6.01, 6.02, 6.06 and Unrestricted Subsidiary definition</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828025039165/livecopygt-20250630xexx101.htm">SEC</a>) · 3) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, Covenant Compliance</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>) · The older notes' indentures (2017, 2021) not read: assumed similar per 10-K</p>
+<h2>6. Classes</h2>
+<ol>
+<li><strong>Map</strong> (done), most senior first:
+   - Secured: US first-lien RCF (\$57mm drawn of \$2.75bn); EUR RCF at GEBV (\$619mm); AR securitization (\$228mm); foreign bank debt at subsidiaries (about \$470mm).
+   - Senior unsecured, guaranteed by US/Canada: \$4.7bn of notes (list under CDS reference).
+   - Senior unsecured, GT-issued but not guaranteed: 7.625% 2027 \$118mm, 7% 2028 \$150mm. GEBV's EUR notes (\$455mm) are unsecured at GEBV with a GT and US/Canada guarantee.
+   - Behind all of these on cash: pensions, OPEB, asbestos, trade (below).<sup>1</sup></li>
+<li><strong>Intercreditor and voting</strong> (partial): RCF lenders hold the collateral under a collateral agent; notes holders vote under a trustee indenture (majority consent). The reaffirmation agreement of May 2025 confirms the guarantee and security structure. Open: no intercreditor with a second class of secured debt was found.<sup>2</sup></li>
+<li><strong>Non-debt claims</strong> (done):
+   - Pensions and OPEB: US plans overfunded +\$77mm; non-US -\$215mm; OPEB -\$231mm; net about -\$369mm at YE25 (not alarming).<sup>3</sup>
+   - Product liability / asbestos: \$435mm total reserves; asbestos \$112mm gross, about 50% insured, 28,500 pending claims, \$11mm paid in 9M26. Could rise materially (stated).<sup>1</sup>
+   - Trade \$3.8bn (incl. \$589mm supplier finance); operating leases \$1.0bn; rationalization accruals \$193mm.<sup>1</sup></li>
+<li><strong>Path in distress</strong> (inferred): negotiated, and likely out of court. Secured RCF lenders sit ahead of the notes, so any deal needs them. The bank / EUR facilities and 2027 notes are the pressure points. With XR14, an amend-and-extend would not trigger the CDS, so a credit event needs a missed payment or filing, which is less likely than a quiet restructuring.</li>
+</ol>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, Notes 3, 8, 12</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>) · 2) <a href="../financial_statements/companies/gt/filings/gt_2025-08-08_10-Q_EX-10.2_livecopygt-20250630xexx102.htm">Reaffirmation Agreement, 19 May 2025</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828025039165/livecopygt-20250630xexx102.htm">SEC</a>) · 3) <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, Note 18</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>)</p>
+<h2>7. Competition</h2>
+<ol>
+<li><strong>Industry structure</strong> (done): concentrated at the top, competitive below. Two global leaders, Bridgestone and Michelin, then Continental, Hankook, Pirelli and Asian imports. Pricing is "highly competitive".<sup>1</sup></li>
+<li><strong>Position</strong> (done): weaker cost position. The 10-K says its footprint "is less cost-competitive than that of our principal competitors" and capex / sales is below peers. Brand strength is in the Goodyear name; share and pricing power not quantified (open).<sup>1</sup>
+   - Positive: price/mix improving (+\$153mm in Q3), higher-value 18" and above tires 44% of volume, OE share gains.<sup>2</sup>
+   - <strong>Valuation vs peers</strong> (Bloomberg, 30 Nov 2026): GT trades in line on trailing EBITDA but at a premium on forward, because the market expects its EBITDA to fall about 23% in FY26 while peers are flat.<sup>3</sup></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>EV (\$bn)</th>
+<th>LTM EBITDA (\$bn)</th>
+<th>EV / LTM</th>
+<th>FY26E EBITDA (\$bn)</th>
+<th>EV / FY26E</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Goodyear</strong></td>
+<td>8.7</td>
+<td>1.64</td>
+<td><strong>5.3x</strong></td>
+<td>1.26</td>
+<td><strong>6.9x</strong></td>
+</tr>
+<tr>
+<td>Michelin</td>
+<td>28.6</td>
+<td>5.00</td>
+<td>5.7x</td>
+<td>5.08</td>
+<td>5.6x</td>
+</tr>
+<tr>
+<td>Bridgestone</td>
+<td>36.2</td>
+<td>5.70</td>
+<td>6.4x</td>
+<td>5.58</td>
+<td>6.5x</td>
+</tr>
+<tr>
+<td>Continental</td>
+<td>22.9</td>
+<td>2.79</td>
+<td>8.2x</td>
+<td>3.02</td>
+<td>7.6x</td>
+</tr>
+<tr>
+<td>Hankook Tire &amp; Technology</td>
+<td>9.6</td>
+<td>2.51</td>
+<td>3.8x</td>
+<td>2.67</td>
+<td>3.6x</td>
+</tr>
+<tr>
+<td>Pirelli</td>
+<td>10.5</td>
+<td>1.78</td>
+<td>5.9x</td>
+<td>1.71</td>
+<td>6.1x</td>
+</tr>
+<tr>
+<td>Yokohama Rubber</td>
+<td>10.9</td>
+<td>1.89</td>
+<td>5.8x</td>
+<td>1.76</td>
+<td>6.2x</td>
+</tr>
+<tr>
+<td>Sumitomo Rubber</td>
+<td>5.2</td>
+<td>1.12</td>
+<td>4.6x</td>
+<td>0.99</td>
+<td>5.2x</td>
+</tr>
+<tr>
+<td>Toyo Tire</td>
+<td>3.5</td>
+<td>0.79</td>
+<td>4.4x</td>
+<td>0.79</td>
+<td>4.4x</td>
+</tr>
+<tr>
+<td>Kumho Tire</td>
+<td>2.2</td>
+<td>0.64</td>
+<td>3.5x</td>
+<td>0.68</td>
+<td>3.2x</td>
+</tr>
+<tr>
+<td>Peer median (9)</td>
+<td></td>
+<td></td>
+<td>5.7x</td>
+<td></td>
+<td>5.6x</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Caveats: Continental includes ContiTech (not a pure tyre maker). Enterprise value and EBITDA are Bloomberg's own definitions and currency-converted, so they are not like-for-like with my GT proxy (EBITDA 1.68bn, EV about 7.8bn); Bloomberg's GT EV is higher (likely leases and minorities, inferred). FY26E is consensus for the current fiscal year.
+3. <strong>Threats</strong> (partial): import pressure in Americas, tariffs (+\$52mm cost in 9M26), EV and new technologies. Customer concentration: OE is 19% of sales; no single customer named. Replacement is about 81% of units and sold through dealers.<sup>1</sup></li>
+</ul>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, Item 1 and Item 1A</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>) · 2) <a href="../financial_statements/companies/gt/filings/earnings/gt_2026-11-04_8-K_q32026nrearningsrelease_dr.htm">Q3'26 earnings release</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070193/q32026nrearningsrelease_dr.htm">SEC</a>); 10-Q Q3'26, MD&amp;A · 3) Bloomberg BQL (<code>curr_entp_val</code>, <code>ebitda</code> LTM and FY1 consensus, USD), pulled 30 Nov 2026 via <code>data_pipeline/shared/bbg_bql.py</code></p>
+<h2>8. Contracts</h2>
+<p>Low: discretionary replacement demand, no take-or-pay.
+1. <strong>Contracted share</strong>: OE (19% of sales) is programme-based with automakers, short-dated and volume-linked; the rest is replacement sales through dealers and retailers (about 750 own stores). No backlog.<sup>1</sup>
+2. <strong>Counterparties and pass-through</strong>: price increases lag raw materials (Q4'26 raw materials -\$170mm). Labour is contracted: USW master agreement to April 2029 (cost visibility, no flexibility).<sup>1,2</sup>
+3. <strong>Not contracted</strong>: almost everything. Supply and offtake agreements with the buyers of OTR and Dunlop are small.<sup>1</sup></p>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, Item 1</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>) · 2) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, MD&amp;A overview</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>)</p>
+<h2>9. Correlation</h2>
+<ol>
+<li><strong>Cyclicality</strong> (done): high operating leverage. Segment income 1,302 (FY24) to 1,057 (FY25) to 721 LTM on sales down only 5%: lower production and fixed-cost absorption cost \$458mm in 9M26 alone.<sup>1</sup> Automotive production and replacement demand are cyclical. Downturn history (2020) not in the filings read.</li>
+<li><strong>Wrong-way risk</strong> (inferred): moderate to high. Tyre plants are specialised and a stressed seller faces lower volumes and raw-material swings together, so asset values would fall in the scenario where GT fails. Plant closures are already being written down heavily.</li>
+<li><strong>Recovery implication</strong> (inferred): below the standard 40%. The notes are unsecured behind a secured US facility (\$2.75bn plus up to \$3.5bn secured room), foreign subsidiary debt, and pension / asbestos claims, and guarantor value is mostly US/Canadian. A rough range is 25-35%; a first guess, not a model. Open: build a waterfall using the borrowing base and guarantor assets.</li>
+</ol>
+<p>Sources: 1) <a href="../financial_statements/companies/gt/filings/quarterly/gt_2026-09-30_10-Q_gt-20260930.htm">10-Q Q3'26, MD&amp;A</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026070703/gt-20260930.htm">SEC</a>); <a href="../financial_statements/companies/gt/filings/annual/gt_2025-12-31_10-K_gt-20251231.htm">10-K FY2025, segment note</a> (<a href="https://www.sec.gov/Archives/edgar/data/42582/000162828026006708/gt-20251231.htm">SEC</a>)</p>
+<h2>Open items / next documents to read</h2>
+<ul>
+<li>Why CDS jumped on 16-20 Oct and 9-19 Nov (news search, 8-Ks, the Q3 call transcript for the transformation office and any leverage target).</li>
+<li>FY26 guidance and the transformation office scope: earnings call 5 Nov (not downloaded).</li>
+<li>Reasons for the CFO change (interim CFO since the Q2 release): check 8-Ks.</li>
+<li>FY25 Exhibit 21 / 22 (not downloaded; FY24 used). Re-run <code>download_annual_reports.py 42582 gt</code>.</li>
+<li>GEBV net debt / EBITDA headroom against the 3.0x test: needs GEBV figures, not in the group filings.</li>
+<li>Builder-basket calculation under US RCF Section 6.02 from the Reference Date.</li>
+<li>Indentures of the older notes (2017, 2021 April, 7.625% Cooper, EUR notes) and the guarantee-release clause; whether GT's guarantee of the GEBV EUR notes is a qualifying guarantee for the CDS.</li>
+<li>Recovery waterfall (collateral value vs secured claims), and 2027 refinancing plan for the March 2027 maturity.</li>
+<li>Ratings history and any rating actions (not in filings).</li>
+</ul>
